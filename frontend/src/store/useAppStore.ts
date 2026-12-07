@@ -80,9 +80,9 @@ function applyThemeToDOM(theme: Theme): void {
 
 /** Read the persisted theme preference from localStorage */
 function getPersistedTheme(): Theme {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'light';
   const stored = localStorage.getItem('automail_theme');
-  return stored === 'light' ? 'light' : 'dark';
+  return stored === 'dark' ? 'dark' : 'light';
 }
 
 /** Save theme preference to localStorage */

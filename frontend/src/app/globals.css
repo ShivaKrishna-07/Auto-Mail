@@ -6,6 +6,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The design tokens come from the pitch video (motionkit src/projects/automail/theme.ts): a cool off-white canvas,
+   white cards lifted by soft layered shadows, near-black ink, Google blue as the one accent, and the six category
+   colours. Each token is a CSS variable below, so the dark theme only swaps values. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -41,6 +44,47 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* The video's extra shades */
+  --color-surface: var(--card);
+  --color-ink-2: var(--ink-2);
+  --color-faint: var(--faint);
+  --color-line-soft: var(--line-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-highlight: var(--highlight);
+  --color-row-active: var(--row-active);
+
+  /* Category colours: a solid for dots and icons, a soft tint, and an ink for text on the tint */
+  --color-cat-job: var(--cat-job);
+  --color-cat-job-soft: var(--cat-job-soft);
+  --color-cat-job-ink: var(--cat-job-ink);
+  --color-cat-finance: var(--cat-finance);
+  --color-cat-finance-soft: var(--cat-finance-soft);
+  --color-cat-finance-ink: var(--cat-finance-ink);
+  --color-cat-newsletter: var(--cat-newsletter);
+  --color-cat-newsletter-soft: var(--cat-newsletter-soft);
+  --color-cat-newsletter-ink: var(--cat-newsletter-ink);
+  --color-cat-professional: var(--cat-professional);
+  --color-cat-professional-soft: var(--cat-professional-soft);
+  --color-cat-professional-ink: var(--cat-professional-ink);
+  --color-cat-personal: var(--cat-personal);
+  --color-cat-personal-soft: var(--cat-personal-soft);
+  --color-cat-personal-ink: var(--cat-personal-ink);
+  --color-cat-notification: var(--cat-notification);
+  --color-cat-notification-soft: var(--cat-notification-soft);
+  --color-cat-notification-ink: var(--cat-notification-ink);
+
+  /* Shadows: card for resting surfaces, soft for hover and popovers, lift for hero cards and dialogs */
+  --shadow-card: var(--elev-card);
+  --shadow-soft: var(--elev-soft);
+  --shadow-lift: var(--elev-lift);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -50,73 +94,247 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #1A73E8;
-  --primary-foreground: #ffffff;
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: #1A73E8;
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.375rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #1A73E8;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: #1A73E8;
+/* Motion from the video: a glide for entrances, a spring for presses and pops */
+@theme {
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-rise: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-slide-in: slide-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-dot: dot 1.2s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
 }
 
+:root {
+  --radius: 0.75rem;
+
+  --background: #f6f8fb;
+  --canvas-from: #ffffff;
+  --canvas-to: #e9eef5;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #1a73e8;
+  --primary-foreground: #ffffff;
+  --primary-ink: #174ea6;
+  --primary-soft: #e8f0fe;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #0a0a0a;
+  --destructive: #d93025;
+  --danger-soft: #fce8e6;
+  --success: #188038;
+  --success-soft: #e6f4ea;
+  --warn: #b06000;
+  --warn-soft: #fef7e0;
+  --highlight: #fde68a;
+  --ink-2: #262626;
+  --faint: #a3a3a3;
+  --border: #e5e5e5;
+  --line-soft: #efefef;
+  --input: #e5e5e5;
+  --ring: #1a73e8;
+  --row-active: #f4f8ff;
+
+  --cat-job: #f97316;
+  --cat-job-soft: #ffedd5;
+  --cat-job-ink: #c2410c;
+  --cat-finance: #a855f7;
+  --cat-finance-soft: #f3e8ff;
+  --cat-finance-ink: #7e22ce;
+  --cat-newsletter: #ec4899;
+  --cat-newsletter-soft: #fce7f3;
+  --cat-newsletter-ink: #be185d;
+  --cat-professional: #3b82f6;
+  --cat-professional-soft: #dbeafe;
+  --cat-professional-ink: #1d4ed8;
+  --cat-personal: #22c55e;
+  --cat-personal-soft: #dcfce7;
+  --cat-personal-ink: #15803d;
+  --cat-notification: #eab308;
+  --cat-notification-soft: #fef9c3;
+  --cat-notification-ink: #a16207;
+
+  --elev-card: 0 4px 12px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  --elev-soft: 0 12px 28px rgba(15, 23, 42, 0.08), 0 3px 8px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  --elev-lift: 0 24px 56px rgba(15, 23, 42, 0.12), 0 8px 18px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.05);
+
+  --glow-a: #a8c7fa;
+  --glow-b: #cde6d6;
+  --dot: rgba(15, 23, 42, 0.09);
+  --scrollbar: #d9dde3;
+  --scrollbar-hover: #b4bac4;
+
+  --chart-1: #1a73e8;
+  --chart-2: #4285f4;
+  --chart-3: #8ab4f8;
+  --chart-4: #174ea6;
+  --chart-5: #a3a3a3;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #1a73e8;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #1a73e8;
+}
+
+/* The same system on a dark page: cool near-blacks, no glows */
 .dark {
-  --background: #0A0A0A;
-  --foreground: #FAFAFA;
-  --card: #151515;
-  --card-foreground: #FAFAFA;
-  --popover: #151515;
-  --popover-foreground: #FAFAFA;
-  --primary: #4285F4;
-  --primary-foreground: #FFFFFF;
-  --secondary: #1A1A1A;
-  --secondary-foreground: #FAFAFA;
-  --muted: #1A1A1A;
-  --muted-foreground: #A3A3A3;
-  --accent: #202020;
-  --accent-foreground: #FAFAFA;
-  --destructive: #EF4444;
-  --border: #222222;
-  --input: #222222;
-  --ring: #4285F4;
-  --chart-1: #4285F4;
-  --chart-2: #6EA8FE;
-  --chart-3: #A6C8FF;
-  --chart-4: #0A58CA;
-  --chart-5: #04419D;
-  --sidebar: #111111;
-  --sidebar-foreground: #FAFAFA;
-  --sidebar-primary: #4285F4;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #202020;
-  --sidebar-accent-foreground: #FAFAFA;
-  --sidebar-border: #222222;
-  --sidebar-ring: #4285F4;
+  --background: #0b0d12;
+  --canvas-from: #12151c;
+  --canvas-to: #08090c;
+  --foreground: #f5f6f8;
+  --card: #14171d;
+  --card-foreground: #f5f6f8;
+  --popover: #161a21;
+  --popover-foreground: #f5f6f8;
+  --primary: #4c8df6;
+  --primary-foreground: #ffffff;
+  --primary-ink: #a8c7fa;
+  --primary-soft: rgba(76, 141, 246, 0.16);
+  --secondary: #1b1f27;
+  --secondary-foreground: #f5f6f8;
+  --muted: #1b1f27;
+  --muted-foreground: #9aa1ad;
+  --accent: #1f2430;
+  --accent-foreground: #f5f6f8;
+  --destructive: #f28b82;
+  --danger-soft: rgba(242, 139, 130, 0.14);
+  --success: #81c995;
+  --success-soft: rgba(129, 201, 149, 0.14);
+  --warn: #fdd663;
+  --warn-soft: rgba(253, 214, 99, 0.12);
+  --highlight: rgba(253, 230, 138, 0.3);
+  --ink-2: #d4d7dd;
+  --faint: #6b7280;
+  --border: #252a33;
+  --line-soft: #1d2129;
+  --input: #2a2f39;
+  --ring: #4c8df6;
+  --row-active: rgba(76, 141, 246, 0.1);
+
+  --cat-job-soft: rgba(249, 115, 22, 0.16);
+  --cat-job-ink: #fdba74;
+  --cat-finance-soft: rgba(168, 85, 247, 0.16);
+  --cat-finance-ink: #d8b4fe;
+  --cat-newsletter-soft: rgba(236, 72, 153, 0.16);
+  --cat-newsletter-ink: #f9a8d4;
+  --cat-professional-soft: rgba(59, 130, 246, 0.16);
+  --cat-professional-ink: #93c5fd;
+  --cat-personal-soft: rgba(34, 197, 94, 0.16);
+  --cat-personal-ink: #86efac;
+  --cat-notification-soft: rgba(234, 179, 8, 0.16);
+  --cat-notification-ink: #fde047;
+
+  --elev-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --elev-soft: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --elev-lift: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  --glow-a: transparent;
+  --glow-b: transparent;
+  --dot: rgba(255, 255, 255, 0.05);
+  --scrollbar: #2c323c;
+  --scrollbar-hover: #444b57;
+
+  --chart-1: #4c8df6;
+  --chart-2: #8ab4f8;
+  --chart-3: #a8c7fa;
+  --chart-4: #1a73e8;
+  --chart-5: #6b7280;
+  --sidebar: #101318;
+  --sidebar-foreground: #f5f6f8;
+  --sidebar-primary: #4c8df6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1b1f27;
+  --sidebar-accent-foreground: #f5f6f8;
+  --sidebar-border: #252a33;
+  --sidebar-ring: #4c8df6;
+}
+
+/* The app's small uppercase labels ("INBOX SYNC", "SOURCES CITED") */
+@utility micro-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Springy press: quick in, spring back out. It owns the element's transition, so don't add transition-* with it. */
+@utility press {
+  transition-property: color, background-color, border-color, box-shadow, opacity, translate, scale;
+  transition-duration: 200ms, 200ms, 200ms, 200ms, 200ms, 450ms, 450ms;
+  transition-timing-function: ease, ease, ease, ease, ease, cubic-bezier(0.34, 1.56, 0.64, 1), cubic-bezier(0.34, 1.56, 0.64, 1);
+  &:active:not(:disabled) {
+    scale: 0.96;
+    transition-duration: 200ms, 200ms, 200ms, 200ms, 200ms, 80ms, 80ms;
+  }
+}
+
+/* The video's canvas: a cool off-white lit from the middle, with two soft lights (none in dark mode) */
+@utility canvas-glow {
+  background:
+    radial-gradient(60% 50% at 30% 0%, color-mix(in srgb, var(--glow-a) 38%, transparent) 0%, transparent 70%),
+    radial-gradient(50% 45% at 90% 100%, color-mix(in srgb, var(--glow-b) 40%, transparent) 0%, transparent 70%),
+    radial-gradient(120% 95% at 50% 40%, var(--canvas-from) 0%, var(--background) 55%, var(--canvas-to) 100%);
+}
+
+/* A faint dot grid that fades out at the edges */
+@utility dot-grid {
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(70% 70% at 50% 50%, black 15%, transparent 85%);
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, black 15%, transparent 85%);
 }
 
 @layer base {
@@ -129,22 +347,46 @@
   html {
     @apply font-sans;
   }
-  
+  ::selection {
+    background: var(--primary-soft);
+  }
+
   /* Custom thin scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #333333;
+    background: var(--scrollbar);
+    background-clip: padding-box;
+    border: 2px solid transparent;
     border-radius: 10px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #444444;
+    background: var(--scrollbar-hover);
+    background-clip: padding-box;
   }
+}
+
+/* Unlayered, so it beats the animation utilities */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-pop,
+  .animate-slide-in {
+    animation: none;
+  }
+}
+
+/* Toasts in the app's type and shadows */
+[data-sonner-toaster] {
+  --border-radius: 14px;
+  font-family: var(--font-sans);
+}
+[data-sonner-toast] {
+  box-shadow: var(--elev-soft) !important;
 }
 
 /* Rich Text Editor Overrides */

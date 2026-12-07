@@ -1,31 +1,45 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { PlayCircle, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+
+const STEPS = [
+  {
+    title: "Smart Categories",
+    text: "Auto Mail analyzes incoming emails and automatically routes them to designated folders like Bills, Newsletters, or Personal.",
+  },
+  {
+    title: "Instant AI Drafts",
+    text: "Provide a brief 5-word instruction and the AI instantly generates a fully formatted, professional email reply.",
+  },
+  {
+    title: "Semantic Search Chat",
+    text: "Chat naturally with your entire inbox. \"What did Sarah say about the marketing budget last week?\"",
+  },
+];
 
 export default function DemoPage() {
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center py-20 px-6">
+    <div className="relative min-h-screen canvas-glow flex flex-col items-center py-20 px-6">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] dot-grid" />
+
       {/* Navigation */}
-      <div className="w-full max-w-5xl mb-8 flex items-center justify-between">
+      <div className="relative w-full max-w-5xl mb-10 flex items-center justify-between">
         <Link href="/">
-          <Button
-            variant="ghost"
-            className="text-muted-foreground hover:text-foreground"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
+          <Button variant="outline" size="sm" className="h-9 rounded-full px-4 text-muted-foreground hover:text-foreground shadow-card">
+            <ArrowLeft className="size-3.5 stroke-[2.4px]" />
             Back to Home
           </Button>
         </Link>
-        <div className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <div className="micro-label text-muted-foreground">
           Auto Mail Demo
         </div>
       </div>
 
-      <div className="max-w-5xl w-full text-center space-y-12">
+      <div className="relative max-w-5xl w-full text-center space-y-14">
         {/* Header */}
-        <div className="space-y-4">
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
+        <div className="space-y-4 animate-rise">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-[-0.045em] leading-[1.05] text-foreground">
             See Auto Mail in Action
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -36,7 +50,7 @@ export default function DemoPage() {
         </div>
 
         {/* Video Container Placeholder */}
-        <div className="relative mx-auto max-w-4xl rounded-2xl overflow-hidden border border-border/50 bg-card/30 shadow-2xl aspect-video group flex items-center justify-center">
+        <div className="relative mx-auto max-w-4xl rounded-3xl overflow-hidden bg-card shadow-lift aspect-video flex items-center justify-center animate-rise" style={{ animationDelay: "100ms" }}>
           <video
             src="/demo_video.mp4"
             controls
@@ -46,39 +60,16 @@ export default function DemoPage() {
         </div>
 
         {/* Features Preview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left pt-12">
-          <div className="p-6 rounded-2xl bg-card border border-border/50 space-y-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
-              <span className="font-bold">1</span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-left pt-6">
+          {STEPS.map((s, i) => (
+            <div key={s.title} className="p-7 rounded-3xl bg-card shadow-card space-y-3 transition-shadow duration-300 hover:shadow-soft animate-rise" style={{ animationDelay: `${180 + i * 70}ms` }}>
+              <div className="size-10 rounded-xl bg-primary-soft flex items-center justify-center text-primary-ink mb-4">
+                <span className="font-extrabold tabular-nums">{i + 1}</span>
+              </div>
+              <h3 className="font-extrabold text-lg tracking-[-0.02em]">{s.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{s.text}</p>
             </div>
-            <h3 className="font-bold text-lg">Smart Categories</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Auto Mail analyzes incoming emails and automatically routes them
-              to designated folders like Bills, Newsletters, or Personal.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-card border border-border/50 space-y-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
-              <span className="font-bold">2</span>
-            </div>
-            <h3 className="font-bold text-lg">Instant AI Drafts</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Provide a brief 5-word instruction and the AI instantly generates
-              a fully formatted, professional email reply.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-card border border-border/50 space-y-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
-              <span className="font-bold">3</span>
-            </div>
-            <h3 className="font-bold text-lg">Semantic Search Chat</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Chat naturally with your entire inbox. "What did Sarah say about
-              the marketing budget last week?"
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

@@ -36,7 +36,7 @@ export function CircularProgress({
           cy={size / 2}
           r={radius}
           stroke="currentColor"
-          className="text-muted/20"
+          className="text-secondary"
           strokeWidth={strokeWidth}
           fill="none"
         />

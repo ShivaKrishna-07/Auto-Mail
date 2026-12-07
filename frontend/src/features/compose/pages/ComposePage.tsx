@@ -56,25 +56,25 @@ const RichTextEditor = ({ value, onChange, disabled }: { value: string, onChange
   };
 
   return (
-    <div className="flex flex-col h-full border border-border/50 rounded-[12px] overflow-hidden bg-background focus-within:ring-1 focus-within:ring-border/80 transition-shadow">
+    <div className="flex flex-col h-full border border-border rounded-xl overflow-hidden bg-card transition-[border-color,box-shadow] duration-200 hover:border-foreground/15 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
       {/* Toolbar */}
-      <div className="flex items-center gap-1 border-b border-border/50 p-2 bg-sidebar/50">
-        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => exec('bold')} disabled={disabled}><Bold className="w-4 h-4" /></Button>
-        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => exec('italic')} disabled={disabled}><Italic className="w-4 h-4" /></Button>
-        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => exec('underline')} disabled={disabled}><Underline className="w-4 h-4" /></Button>
-        <div className="w-[1px] h-4 bg-border/50 mx-1" />
-        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => exec('insertUnorderedList')} disabled={disabled}><List className="w-4 h-4" /></Button>
-        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => exec('insertOrderedList')} disabled={disabled}><ListOrdered className="w-4 h-4" /></Button>
-        <div className="w-[1px] h-4 bg-border/50 mx-1" />
-        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => exec('undo')} disabled={disabled}><Undo className="w-4 h-4" /></Button>
-        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground" onClick={() => exec('redo')} disabled={disabled}><Redo className="w-4 h-4" /></Button>
+      <div className="flex items-center gap-0.5 border-b border-line-soft p-1.5 bg-secondary/60">
+        <Button type="button" variant="ghost" size="icon" className="size-8 rounded-md hover:bg-card hover:shadow-card" onClick={() => exec('bold')} disabled={disabled}><Bold className="w-4 h-4" /></Button>
+        <Button type="button" variant="ghost" size="icon" className="size-8 rounded-md hover:bg-card hover:shadow-card" onClick={() => exec('italic')} disabled={disabled}><Italic className="w-4 h-4" /></Button>
+        <Button type="button" variant="ghost" size="icon" className="size-8 rounded-md hover:bg-card hover:shadow-card" onClick={() => exec('underline')} disabled={disabled}><Underline className="w-4 h-4" /></Button>
+        <div className="w-px h-4 bg-border mx-1" />
+        <Button type="button" variant="ghost" size="icon" className="size-8 rounded-md hover:bg-card hover:shadow-card" onClick={() => exec('insertUnorderedList')} disabled={disabled}><List className="w-4 h-4" /></Button>
+        <Button type="button" variant="ghost" size="icon" className="size-8 rounded-md hover:bg-card hover:shadow-card" onClick={() => exec('insertOrderedList')} disabled={disabled}><ListOrdered className="w-4 h-4" /></Button>
+        <div className="w-px h-4 bg-border mx-1" />
+        <Button type="button" variant="ghost" size="icon" className="size-8 rounded-md hover:bg-card hover:shadow-card" onClick={() => exec('undo')} disabled={disabled}><Undo className="w-4 h-4" /></Button>
+        <Button type="button" variant="ghost" size="icon" className="size-8 rounded-md hover:bg-card hover:shadow-card" onClick={() => exec('redo')} disabled={disabled}><Redo className="w-4 h-4" /></Button>
       </div>
       {/* Editor Content */}
       <div
         ref={editorRef}
         contentEditable={!disabled}
         onInput={handleInput}
-        className="rich-text-editor flex-1 p-5 min-h-[350px] outline-none focus:ring-0 text-[14px] leading-relaxed text-foreground"
+        className="rich-text-editor flex-1 p-5 min-h-[350px] outline-none focus:ring-0 text-[15px] leading-[1.65] text-ink-2"
         style={{ whiteSpace: 'pre-wrap' }}
       />
     </div>
@@ -214,47 +214,50 @@ export function ComposePage() {
     <div className="flex-1 flex h-full min-w-0 bg-background overflow-hidden">
       
       {/* Pane 1: AI Prompt Assistant */}
-      <div className="w-[380px] border-r border-border bg-sidebar/30 flex flex-col h-full shrink-0">
-        <div className="h-16 border-b border-border flex items-center px-6 bg-background/50 backdrop-blur-md shrink-0">
-          <div className="flex items-center gap-2 text-foreground font-semibold text-[14px]">
-            <Sparkles className="w-4 h-4 text-muted-foreground" /> AI Copilot
+      <div className="w-[380px] border-r border-border bg-sidebar flex flex-col h-full shrink-0">
+        <div className="h-16 border-b border-border flex items-center px-6 shrink-0">
+          <div className="flex items-center gap-3 text-foreground font-extrabold tracking-[-0.02em] text-[16px]">
+            <span className="size-8 rounded-[10px] bg-primary-soft flex items-center justify-center">
+              <Sparkles className="size-4 text-primary stroke-[2.4px]" />
+            </span>
+            AI Copilot
           </div>
         </div>
 
-        <div className="p-6 overflow-y-auto custom-scrollbar flex flex-col gap-6 flex-1">
-          <div className="space-y-1">
-            <h2 className="text-[14px] font-bold text-foreground">Draft your next email</h2>
-            <p className="text-[12px] text-muted-foreground leading-relaxed">
+        <div className="p-6 overflow-y-auto flex flex-col gap-6 flex-1">
+          <div className="space-y-1.5 animate-rise">
+            <h2 className="text-[20px] font-extrabold tracking-[-0.03em] leading-tight text-foreground">Draft your next email</h2>
+            <p className="text-[13px] text-muted-foreground leading-relaxed">
               Describe what you want to say, and the assistant will generate a professional email draft for you to review and edit.
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-4 animate-rise" style={{ animationDelay: '60ms' }}>
             <div className="space-y-2">
-              <label className="text-[11px] uppercase font-bold text-muted-foreground/80 tracking-wider flex items-center gap-1.5">
-                <PenTool className="w-3.5 h-3.5" /> Instructions
+              <label className="micro-label text-muted-foreground flex items-center gap-1.5">
+                <PenTool className="size-3.5" /> Instructions
               </label>
               <textarea
                 placeholder="e.g. 'Write a polite thank you email to Sarah for the interview today. Reiterate my excitement for the role.'"
                 value={aiPrompt}
                 onChange={(e) => setAiPrompt(e.target.value)}
                 disabled={draftComposeMutation.isPending}
-                className="w-full text-[13px] min-h-[160px] p-4 bg-background border border-border shadow-inner resize-y rounded-[12px] focus:outline-none focus:ring-1 focus:ring-foreground/20 text-foreground"
+                className="w-full text-[14px] leading-relaxed min-h-[170px] p-4 bg-card border border-border shadow-card resize-y rounded-xl outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-faint hover:border-foreground/15 focus:border-primary focus:ring-4 focus:ring-primary/10 text-foreground"
               />
             </div>
 
             <Button
               onClick={handleGenerateAIDraft}
               disabled={draftComposeMutation.isPending || draftReplyMutation.isPending || !aiPrompt.trim()}
-              className="w-full h-11 text-[13px] font-semibold flex items-center justify-center gap-2 shadow-md transition-all rounded-[10px]"
+              className="w-full h-11 rounded-xl text-[14px]"
             >
               {(draftComposeMutation.isPending || draftReplyMutation.isPending) ? (
                 <>
-                  <RefreshCw className="w-4 h-4 animate-spin" /> Generating Draft...
+                  <RefreshCw className="size-4 animate-spin" /> Generating Draft...
                 </>
               ) : (
                 <>
-                  <Wand2 className="w-4 h-4" /> Generate Draft
+                  <Wand2 className="size-4" /> Generate Draft
                 </>
               )}
             </Button>
@@ -264,37 +267,37 @@ export function ComposePage() {
 
       {/* Pane 2: Email Editor */}
       <div className="flex-1 flex flex-col h-full overflow-hidden bg-background">
-        <div className="h-16 border-b border-border flex items-center justify-between px-8 shrink-0 bg-background/95 backdrop-blur-sm z-10">
-          <h1 className="text-[16px] font-bold tracking-tight text-foreground">
+        <div className="h-16 border-b border-border flex items-center justify-between px-8 shrink-0 bg-background/85 backdrop-blur-md z-10">
+          <h1 className="text-[18px] font-extrabold tracking-[-0.03em] text-foreground">
             {threadId ? "Reply in Thread" : "Compose Message"}
           </h1>
           <Button
             type="button"
             onClick={() => handleSendEmail()}
             disabled={sendEmailMutation.isPending || sendReplyMutation.isPending}
-            className="px-6 h-9 bg-foreground text-background hover:bg-foreground/90 font-bold flex items-center gap-2 shadow-sm text-[13px] rounded-[8px]"
+            className="h-9 px-5 rounded-[10px] text-[13px]"
           >
-            {(sendEmailMutation.isPending || sendReplyMutation.isPending) ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+            {(sendEmailMutation.isPending || sendReplyMutation.isPending) ? <RefreshCw className="size-4 animate-spin" /> : <Send className="size-4" />}
             {threadId ? "Send Reply" : "Send Message"}
           </Button>
         </div>
 
-        <div className="flex-1 overflow-y-auto custom-scrollbar p-8">
+        <div className="flex-1 overflow-y-auto p-8">
           <div className="max-w-4xl mx-auto space-y-6">
             
-            <Card className="p-6 bg-card shadow-sm border border-border/60 rounded-[16px]">
+            <Card className="p-7 gap-0 rounded-3xl shadow-soft animate-rise">
               <div className="space-y-6">
                 
                 {threadId && (
-                  <div className="bg-primary/10 border border-primary/20 text-primary px-4 py-2.5 rounded-[8px] text-[13px] flex items-center gap-2 font-medium">
-                    <Sparkles className="w-4 h-4" /> Replying to an existing email thread
+                  <div className="w-fit bg-primary-soft text-primary-ink px-3.5 py-1.5 rounded-full text-[13px] flex items-center gap-2 font-bold">
+                    <Sparkles className="size-4 stroke-[2.4px]" /> Replying to an existing email thread
                   </div>
                 )}
 
                 {/* To & Subject Fields */}
-                <div className="space-y-4 border-b border-border/50 pb-6">
+                <div className="space-y-3 border-b border-line-soft pb-6">
                   <div className="flex items-center gap-4">
-                    <label className="text-[12px] font-bold text-muted-foreground w-16 uppercase tracking-wider">To</label>
+                    <label className="micro-label text-muted-foreground w-16">To</label>
                     <Input
                       type="email"
                       required
@@ -302,12 +305,12 @@ export function ComposePage() {
                       value={to}
                       onChange={(e) => setTo(e.target.value)}
                       disabled={sendEmailMutation.isPending || sendReplyMutation.isPending || !!threadId}
-                      className="h-10 text-[14px] bg-background border border-border shadow-inner focus-visible:ring-1 px-4 rounded-[8px] placeholder:text-muted-foreground/50 flex-1 disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-muted/30"
+                      className="h-11 flex-1 disabled:opacity-100 disabled:bg-secondary disabled:text-muted-foreground"
                     />
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <label className="text-[12px] font-bold text-muted-foreground w-16 uppercase tracking-wider">Subject</label>
+                    <label className="micro-label text-muted-foreground w-16">Subject</label>
                     <Input
                       type="text"
                       required
@@ -315,13 +318,13 @@ export function ComposePage() {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       disabled={sendEmailMutation.isPending || sendReplyMutation.isPending || !!threadId}
-                      className="h-10 text-[14px] font-semibold bg-background border border-border shadow-inner focus-visible:ring-1 px-4 rounded-[8px] placeholder:text-muted-foreground/50 flex-1 disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-muted/30"
+                      className="h-11 flex-1 font-bold disabled:opacity-100 disabled:bg-secondary disabled:text-muted-foreground"
                     />
                   </div>
                 </div>
 
                 {/* Rich Text Editor */}
-                <div className="pt-2">
+                <div>
                   <RichTextEditor 
                     value={body}
                     onChange={setBody}

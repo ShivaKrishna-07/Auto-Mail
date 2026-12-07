@@ -50,60 +50,63 @@ function GoogleCallbackContent() {
   }, [searchParams, router]);
 
   return (
-    <Card className="w-full max-w-md border border-border bg-card/60 backdrop-blur-md shadow-2xl rounded-2xl p-6 text-center relative z-10">
-      <CardContent className="pt-6 space-y-6">
-        {status === 'loading' && (
-          <div className="flex flex-col items-center gap-4">
-            <RefreshCw className="w-12 h-12 text-primary animate-spin" />
-            <h2 className="text-xl font-bold">Authenticating Workspace</h2>
-            <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-              Processing your authentication credentials and linking your inbox.
-            </p>
-          </div>
-        )}
+    <div className="w-full max-w-md rounded-[28px] bg-card shadow-lift px-8 py-10 text-center relative z-10 animate-rise">
+      {status === 'loading' && (
+        <div className="flex flex-col items-center gap-4">
+          <span className="size-16 rounded-2xl bg-primary-soft flex items-center justify-center">
+            <RefreshCw className="size-7 text-primary stroke-[2.4px] animate-spin" />
+          </span>
+          <h2 className="text-[22px] font-extrabold tracking-[-0.03em]">Authenticating Workspace</h2>
+          <p className="text-[13px] text-muted-foreground max-w-xs mx-auto leading-relaxed">
+            Processing your authentication credentials and linking your inbox.
+          </p>
+        </div>
+      )}
 
-        {status === 'success' && (
-          <div className="flex flex-col items-center gap-4">
-            <CheckCircle2 className="w-12 h-12 text-green-500 animate-bounce" />
-            <h2 className="text-xl font-bold">Successfully Connected!</h2>
-            <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-              Workspace synced. Launching your email intelligence dashboard.
-            </p>
-          </div>
-        )}
+      {status === 'success' && (
+        <div className="flex flex-col items-center gap-4">
+          <span className="size-16 rounded-full bg-success flex items-center justify-center animate-pop">
+            <CheckCircle2 className="size-8 text-white stroke-[2.6px]" />
+          </span>
+          <h2 className="text-[22px] font-extrabold tracking-[-0.03em]">Successfully Connected!</h2>
+          <p className="text-[13px] text-muted-foreground max-w-xs mx-auto leading-relaxed">
+            Workspace synced. Launching your email intelligence dashboard.
+          </p>
+        </div>
+      )}
 
-        {status === 'error' && (
-          <div className="flex flex-col items-center gap-4">
-            <XCircle className="w-12 h-12 text-destructive" />
-            <h2 className="text-xl font-bold text-destructive">Connection Failed</h2>
-            <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-              {errorMessage}
-            </p>
-            <button
-              onClick={() => router.push('/login')}
-              className="mt-2 px-4 py-2 text-xs font-semibold rounded-lg bg-foreground text-background hover:bg-foreground/90 transition-all cursor-pointer"
-            >
-              Go Back to Sign In
-            </button>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+      {status === 'error' && (
+        <div className="flex flex-col items-center gap-4">
+          <span className="size-16 rounded-2xl bg-danger-soft flex items-center justify-center animate-pop">
+            <XCircle className="size-8 text-destructive stroke-[2.4px]" />
+          </span>
+          <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-foreground">Connection Failed</h2>
+          <p className="text-[13px] text-muted-foreground max-w-xs mx-auto leading-relaxed">
+            {errorMessage}
+          </p>
+          <button
+            onClick={() => router.push('/login')}
+            className="press mt-2 h-10 px-5 text-[13px] font-bold rounded-[10px] bg-foreground text-background hover:bg-foreground/85 cursor-pointer"
+          >
+            Go Back to Sign In
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 
 export function GoogleCallback() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background text-foreground transition-colors duration-300">
-      <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-500/5 blur-[150px] pointer-events-none" />
+    <div className="relative min-h-screen flex items-center justify-center p-6 canvas-glow text-foreground transition-colors duration-300">
+      <div className="pointer-events-none absolute inset-0 dot-grid" />
       <Suspense fallback={
-        <Card className="w-full max-w-md border border-border bg-card/60 backdrop-blur-md shadow-2xl rounded-2xl p-6 text-center relative z-10">
-          <CardContent className="pt-6 flex flex-col items-center gap-4">
-            <RefreshCw className="w-12 h-12 text-primary animate-spin" />
-            <h2 className="text-xl font-bold">Loading Authorization Details</h2>
-          </CardContent>
-        </Card>
+        <div className="w-full max-w-md rounded-[28px] bg-card shadow-lift px-8 py-10 text-center relative z-10 flex flex-col items-center gap-4">
+          <span className="size-16 rounded-2xl bg-primary-soft flex items-center justify-center">
+            <RefreshCw className="size-7 text-primary stroke-[2.4px] animate-spin" />
+          </span>
+          <h2 className="text-[22px] font-extrabold tracking-[-0.03em]">Loading Authorization Details</h2>
+        </div>
       }>
         <GoogleCallbackContent />
       </Suspense>

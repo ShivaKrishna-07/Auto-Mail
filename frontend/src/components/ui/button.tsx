@@ -4,28 +4,30 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-[10px] border border-transparent bg-clip-padding text-[13px] font-semibold whitespace-nowrap transition-all duration-200 outline-none select-none cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button press inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-clip-padding text-[13px] font-bold tracking-[-0.005em] whitespace-nowrap outline-none select-none cursor-pointer focus-visible:border-ring focus-visible:ring-4 focus-visible:ring-ring/20 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm shadow-primary/20",
+        // The video's buttons: ink for the main action, blue only where it is the one accent
+        default: "bg-foreground text-background shadow-[0_1px_2px_rgba(15,23,42,0.16)] hover:bg-foreground/85 hover:shadow-soft",
+        primary: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-soft",
         outline:
-          "border-border bg-transparent hover:bg-muted/50 hover:text-foreground",
+          "border-border bg-card text-foreground hover:border-foreground/15 hover:bg-secondary",
         secondary:
-          "bg-secondary/50 text-secondary-foreground border border-border/50 hover:bg-secondary/80",
+          "border-border bg-secondary text-foreground hover:bg-card hover:shadow-card",
         ghost:
-          "hover:bg-muted/50 hover:text-foreground",
+          "text-muted-foreground hover:bg-secondary hover:text-foreground",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20",
+          "bg-danger-soft text-destructive hover:bg-destructive/15",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4",
-        xs: "h-7 px-2.5 text-xs",
-        sm: "h-8 px-3 text-xs",
-        lg: "h-11 px-6 text-[14px]",
+        xs: "h-7 rounded-md px-2.5 text-xs",
+        sm: "h-8 rounded-md px-3 text-[12px]",
+        lg: "h-12 rounded-xl px-6 text-[15px]",
         icon: "size-10",
-        "icon-sm": "size-8",
+        "icon-sm": "size-8 rounded-md",
       },
     },
     defaultVariants: {

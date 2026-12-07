@@ -6,7 +6,7 @@ export default function DashboardPage() {
   return (
     <Suspense fallback={
       <div className="flex-1 flex items-center justify-center bg-background text-foreground">
-        <RefreshCw className="w-8 h-8 text-primary animate-spin" />
+        <RefreshCw className="size-5 text-muted-foreground animate-spin" />
       </div>
     }>
       <InboxPage />

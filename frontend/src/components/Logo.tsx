@@ -7,22 +7,23 @@ interface LogoProps {
 }
 
 export function Logo({ className, size = 'md' }: LogoProps) {
+  // The video's mark: an ink tile with a heavy "A" at 56% of its size, corners at 27%
   const sizeMap = {
-    sm: 'w-6 h-6 text-[12px]',
-    md: 'w-8 h-8 text-[16px]',
-    lg: 'w-10 h-10 text-[20px]',
-    xl: 'w-12 h-12 text-[24px]',
+    sm: 'w-6 h-6 text-[13.5px]',
+    md: 'w-8 h-8 text-[18px]',
+    lg: 'w-10 h-10 text-[22px]',
+    xl: 'w-12 h-12 text-[27px]',
   };
 
   return (
-    <div 
+    <div
       className={cn(
-        "flex items-center justify-center rounded-xl bg-foreground text-background font-bold select-none",
+        "flex shrink-0 items-center justify-center rounded-[27%] bg-foreground text-background font-black tracking-[-0.02em] select-none",
         sizeMap[size],
         className
       )}
     >
-      <span className="leading-none flex items-center justify-center h-full pt-[2px]">A</span>
+      <span className="leading-none flex items-center justify-center h-full translate-y-[0.04em]">A</span>
     </div>
   );
 }
