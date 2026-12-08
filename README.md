@@ -2,6 +2,36 @@
 
 Auto Mail is a smart email client that syncs with your Gmail account to summarize emails, auto-categorize them into folders, and allows you to search your inbox using AI.
 
+## About
+
+Auto Mail is an email assistant I built on top of Gmail. You sign in with Google once. My Express backend pulls your mail through the Gmail API, cleans the HTML out of it, and saves each email in Postgres with a 768-number Gemini embedding (pgvector). Later syncs use Gmail's `historyId`, so they fetch only what is new. Gemini 2.5 Flash sorts mail into six folders (Professional, Personal, Notification, Finance, Newsletter, Job), writes a short summary of a whole thread when you open it, and drafts replies that already know the conversation. The part I like most is Ask: you type "when is my interview?", the app finds the closest emails by vector search, and every fact in the answer ends with a small "Ref" chip that opens the exact email it came from. AI work runs only when you need it, so syncing 50 emails costs 50 small embedding calls instead of more than 150 model calls.
+
+## Interview notes
+
+**What was the hardest part?**
+Making Gmail sync reliable on real email. Bodies come as nested MIME parts, many are HTML only, and Gmail's `historyId` can expire. So `gmail.service.ts` walks the parts recursively, falls back to cleaned HTML and then to the snippet, and switches to a date query (`after:<newest stored email>`) when the history call fails. Gmail and Gemini both rate-limit you, which is why every Gmail call goes through a retry with backoff and the AI work is lazy.
+
+**Tell me about a bug you fixed.**
+My first sync made three Gemini calls per email (summary, category, embedding) plus two per thread, so 50 emails meant more than 150 AI calls in about a minute. The free tier ran out halfway, and the rest of the emails were saved with "Failed to generate…" text and a default folder, while the sync still said it was done. I changed sync to create only the embedding (search needs it), moved summaries and folder sorting to when you open a thread or a folder, and added `withGeminiFallback` to move to the next API key on a 429.
+
+**Which feature are you most proud of?**
+Answers with sources. `rag.service.ts` embeds the question, takes the 6 closest emails with pgvector's cosine distance (`<=>`), drops anything under 0.15 similarity, and tells Gemini to end each factual sentence with the Gmail message ID in brackets. `ChatPage.tsx` turns those IDs into "Ref" chips with a regex, and clicking one slides in the full source email, so you can check every claim.
+
+**Why this stack?**
+Sync is a long job that keeps running after the request returns, so it lives in a separate Express server instead of serverless Next.js routes. Postgres on Supabase with pgvector keeps emails and their vectors in one database, so one query filters by user and ranks by similarity. Next.js with TanStack Query and Zustand keeps the UI simple: Query owns server data, Zustand owns the session, theme and sync progress. Gemini 2.5 Flash handles every AI task, which means one SDK and one set of keys.
+
+**How do you stop the AI from making things up?**
+The answer prompt says to use only the retrieved emails, to cite a message ID for every fact, and to say "I don't have access to emails that can answer this question" when they don't cover it. If no email passes the similarity cut-off, the backend doesn't call Gemini at all. The citations are the real check, because the user can open the source in one click.
+
+**What would you improve next?**
+First, move sync into a real job queue (pg-boss on the same Postgres) instead of the in-memory `activeSyncs` map, so progress survives a restart and big inboxes sync in pages. Second, security: encrypt Gmail refresh tokens at rest and move the session from localStorage to an httpOnly cookie. Then the features in the roadmap below.
+
+More questions, with full answers: [INTERVIEW.md](INTERVIEW.md).
+
+## Roadmap
+
+What I'm building next, with a full build plan for each feature: [FEATURES-TO-BUILD.md](FEATURES-TO-BUILD.md).
+
 ## 🚀 Key Features
 
 - **Gmail Sync**: Securely connect and sync your emails.
