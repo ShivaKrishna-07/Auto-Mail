@@ -1,0 +1,39 @@
+.landing {
+  --background: #f3f3ef;
+  --foreground: #20221f;
+  --card: #fbfbf8;
+  --card-foreground: #20221f;
+  --popover: #fbfbf8;
+  --popover-foreground: #20221f;
+  --primary: #b44f36;
+  --primary-foreground: #fffaf7;
+  --secondary: #e8e9e4;
+  --secondary-foreground: #30322e;
+  --muted: #edeeea;
+  --muted-foreground: #686b65;
+  --accent: #efe4dc;
+  --accent-foreground: #663b2d;
+  --border: #d9dbd5;
+  --input: #d0d2cb;
+  --ring: #b44f36;
+}
+
+:global(.dark) .landing {
+  --background: #101112;
+  --foreground: #f1f0ec;
+  --card: #1a1b1c;
+  --card-foreground: #f1f0ec;
+  --popover: #1a1b1c;
+  --popover-foreground: #f1f0ec;
+  --primary: #e07858;
+  --primary-foreground: #241713;
+  --secondary: #232526;
+  --secondary-foreground: #f1f0ec;
+  --muted: #1e2021;
+  --muted-foreground: #a9aaa8;
+  --accent: #292b2c;
+  --accent-foreground: #f0a792;
+  --border: #2f3132;
+  --input: #2f3132;
+  --ring: #e07858;
+}
