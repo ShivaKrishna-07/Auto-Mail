@@ -7,23 +7,39 @@ interface LogoProps {
 }
 
 export function Logo({ className, size = 'md' }: LogoProps) {
-  // The video's mark: an ink tile with a heavy "A" at 56% of its size, corners at 27%
   const sizeMap = {
-    sm: 'w-6 h-6 text-[13.5px]',
-    md: 'w-8 h-8 text-[18px]',
-    lg: 'w-10 h-10 text-[22px]',
-    xl: 'w-12 h-12 text-[27px]',
+    sm: 'w-6 h-6',
+    md: 'w-8 h-8',
+    lg: 'w-10 h-10',
+    xl: 'w-12 h-12',
   };
 
   return (
     <div
+      aria-hidden="true"
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-[27%] bg-foreground text-background font-black tracking-[-0.02em] select-none",
+        "flex shrink-0 items-center justify-center rounded-[27%] bg-foreground text-background select-none",
         sizeMap[size],
         className
       )}
     >
-      <span className="leading-none flex items-center justify-center h-full translate-y-[0.04em]">A</span>
+      <svg className="h-[72%] w-[72%]" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M5.5 7.5h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 16V9a1.5 1.5 0 0 1 1.5-1.5Z"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="m5 8.5 7 5.2 7-5.2"
+          stroke="#E07858"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M2 10h1.5M1.5 13h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
     </div>
   );
 }

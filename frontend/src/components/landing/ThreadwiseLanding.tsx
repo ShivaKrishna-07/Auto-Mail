@@ -13,7 +13,6 @@ import {
   ChevronRight,
   FileText,
   Inbox,
-  Mail,
   MessageSquareText,
   Moon,
   PenLine,
@@ -23,6 +22,7 @@ import {
   Sun,
   Tags,
 } from 'lucide-react';
+import { Logo } from '@/components/Logo';
 import { useTheme } from '@/hooks/useTheme';
 import styles from './ThreadwiseLanding.module.css';
 
@@ -100,15 +100,7 @@ const sampleMessages: SampleMessage[] = [
 ];
 
 function BrandMark() {
-  return (
-    <span
-      aria-hidden="true"
-      className="relative grid size-8 shrink-0 place-items-center rounded-[10px] bg-primary text-primary-foreground shadow-sm shadow-black/10"
-    >
-      <Mail className="size-4" />
-      <span className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-primary ring-2 ring-background" />
-    </span>
-  );
+  return <Logo size="md" className="rounded-[10px] shadow-sm shadow-black/10" />;
 }
 
 function LandingHeader() {

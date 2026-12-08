@@ -52,9 +52,10 @@ export default function DemoPage() {
         {/* Video Container Placeholder */}
         <div className="relative mx-auto max-w-4xl rounded-3xl overflow-hidden bg-card shadow-lift aspect-video flex items-center justify-center animate-rise" style={{ animationDelay: "100ms" }}>
           <video
-            src="/demo_video.mp4"
+            src="/media/automail-film.mp4"
+            poster="/media/automail-film-poster.jpg"
             controls
-            preload="none"
+            preload="metadata"
             className="w-full h-full object-cover"
           />
         </div>
